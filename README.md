@@ -1,26 +1,64 @@
-# Architecture Studio
+# Architecture Studio v1.0
 
-Base experimental de editor arquitetural local, com React Flow e API Express/Sequelize/SQLite.
+Local-first software architecture modeling, documentation, versioning, governance, and Obsidian export platform.
 
-## Executar
+## Stack
 
-Node.js 22 e npm. Na raiz:
+- **Backend (`back/`)**: Node.js 22, Express 4, TypeScript (strict), Sequelize 6, SQLite 3 (PostgreSQL-ready), Tsyringe, Reflect Metadata, Zod, JSZip, Vitest, Supertest.
+- **Frontend (`front/`)**: React 18, Vite 6, TypeScript (strict), SCSS (dark/light design tokens), React Flow (`@xyflow/react`), ELK.js, Zustand, React Router 7, Lucide React, Remark, Mermaid, JSZip, Vitest, Playwright.
+
+## Quick Start
+
+Requires Node.js 22+ and npm. From repository root:
 
 ```sh
 npm install
+npm run migrate
+npm run seed       # optional: adds demo project
 npm run dev
 ```
 
-Abra http://localhost:5173. API em http://127.0.0.1:3001/api/health. O banco `back/studio.sqlite` é criado automaticamente. `SQLITE_PATH` permite alterar o caminho. `npm run build` e `npm test` executam build e testes básicos.
+- Frontend: `http://localhost:5173`
+- Backend API: `http://127.0.0.1:3001/api/v1/health`
+- OpenAPI 3.1 Spec: `http://127.0.0.1:3001/api/v1/openapi.json`
 
-## Fluxo
-Crie um projeto, importe `examples/shipping.md`, edite nós e conexões, salve um snapshot, duplique para TO-BE e exporte Markdown ou Vault. Abra o ZIP descompactado como pasta no Obsidian. Faça backups JSON regularmente.
+## Environment Variables (Backend)
 
-## Limitações desta versão
-- Dependências não instaladas no ambiente de geração (cache npm indisponível); build, testes e execução não verificados.
-- Diagramas UML, ERD, sequência, estados, DDD, C4 e hexagonal são categorias do editor genérico, não editores especializados. Membros são texto livre. Exportação Mermaid usa flowchart para todos.
-- Importação Mermaid restrita a flowchart/graph simples; não interpreta sintaxes arbitrárias. Markdown nativo usa bloco architecture-json. Validação definitiva ocorre no backend.
-- Persistência usa um agregado Project em JSON numa tabela SQL, não modelos relacionais individuais. Inicialização de schema é básica, sem histórico de migrations. DI manual; não há Tsyringe ou Unit of Work separado. PostgreSQL não testado e requer driver pg.
-- Comparação textual de nós, sem diff visual ou de arestas; undo/redo não cobre movimentação. Componentes não têm catálogo compartilhado sincronizado. Pastas são rótulos. Validação de arquitetura básica, não configurável.
-- Salvamento otimista sem controle de concorrência; não use múltiplas abas para editar o mesmo projeto. Exportação de imagem não verificada. Sem autenticação, destinado ao uso local.
-- JSDoc e separação em classes são parciais; callbacks e lógica de UI ainda estão no componente principal. Sem testes E2E. Não é produto final nem implementação integral de DDD.
+| Variable | Default | Description |
+| --- | --- | --- |
+| `HOST` | `127.0.0.1` | Loopback-only bind interface |
+| `PORT` | `3001` | HTTP server port |
+| `SQLITE_PATH` | `studio.sqlite` | SQLite database file path |
+| `DATABASE_URL` | _unset_ | Optional PostgreSQL connection URL |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Allowed CORS origins |
+| `JSON_BODY_LIMIT` | `25mb` | Maximum JSON payload size |
+| `SEED_DEMO` | `false` | Set `true` to seed demo project on boot |
+
+## Commands
+
+```sh
+npm run typecheck   # Strict TypeScript checks across back & front
+npm run build       # Production builds for back & front
+npm test            # Unit, integration, and architecture tests
+npm run migrate     # Apply pending database migrations
+npm run seed        # Insert demo project idempotently
+```
+
+## Key Features
+
+- **Workspace & Project Management**: Create, duplicate, delete, search, organize into folders, configure per-project settings, backup/restore JSON.
+- **Semantic Modeling Engine**: Shared components and relationships independent of visual node placement across diagrams; updates propagate across active diagrams while historical snapshots stay immutable.
+- **Visual Editor**: React Flow infinite canvas, snap-to-grid, minimap, ELK.js auto-layout (horizontal/vertical), undo/redo, search & layer filters, PNG/SVG export, Command Palette (`Ctrl+K`), autosave.
+- **Specialized Diagrams**: Execution Flow, Dependency Graph, UML Class, ERD (with SQLite & PostgreSQL DDL export), Sequence, State Machine, Clean Architecture, Hexagonal, DDD Context Map, C4 Model, Free Diagram.
+- **Interoperability**: Markdown/YAML frontmatter/Mermaid preview & import with warnings and conflict resolution; lossless `architecture-json` round-trip.
+- **Versioning**: Immutable snapshots, AS-IS/TO-BE/Baseline/Draft, semantic vs visual diff, non-destructive restore.
+- **Documentation**: Markdown pages with safe preview, ADRs, Ubiquitous Language glossary.
+- **Obsidian Vault Export**: Complete ZIP archive with folder structure, YAML frontmatter, wikilinks, backlinks, Mermaid diagrams, SQL DDL, and link integrity validation.
+- **Architecture Governance**: Configurable rules (cycles, Domain→Infra, Domain→frameworks, invalid FKs, unreachable states) with jump-to-highlight on the canvas.
+
+## Real Limitations (v1.0)
+
+- Local single-user application; no remote authentication, real-time collaboration, or cloud hosting.
+- Governance validates the **modeled architecture only**; automated static analysis of source-code repositories is not implemented in v1.0.
+- Bidirectional live sync with Obsidian is not implemented (one-way Vault ZIP export only).
+- PostgreSQL compatibility is designed in configuration, migrations, and DDL export, but tested in CI against SQLite.

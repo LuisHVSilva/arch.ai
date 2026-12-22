@@ -1,5 +1,6 @@
 {
   "name": "architecture-studio",
+  "version": "1.0.0",
   "private": true,
   "workspaces": [
     "back",
@@ -8,9 +9,22 @@
   "scripts": {
     "dev": "concurrently \"npm run dev -w back\" \"npm run dev -w front\"",
     "build": "npm run build -w back && npm run build -w front",
-    "test": "npm run test -w back"
+    "typecheck": "npm run typecheck -w back && npm run typecheck -w front",
+    "lint": "eslint back/src back/tests front/src front/tests front/e2e",
+    "lint:back": "eslint back/src back/tests",
+    "lint:front": "eslint front/src front/tests front/e2e",
+    "test": "npm run test -w back && npm run test -w front",
+    "test:back": "npm run test -w back",
+    "test:front": "npm run test -w front",
+    "test:e2e": "npm run test:e2e -w front",
+    "migrate": "npm run migrate -w back",
+    "seed": "npm run seed -w back"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^9.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript-eslint": "^8.77.0"
   }
 }

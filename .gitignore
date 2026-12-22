@@ -1,4 +1,11 @@
-node_modules/
-dist/
-*.sqlite*
+node_modules
+dist
+coverage
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 .env
+.env.local
+test-results
+playwright-report

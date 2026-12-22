@@ -1,24 +1,38 @@
 {
   "name": "front",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build"
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@xyflow/react": "^12.4.4",
+    "elkjs": "^0.9.3",
+    "html-to-image": "^1.11.13",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.475.0",
+    "mermaid": "^11.4.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "@xyflow/react": "^12.4.4",
-    "jszip": "^3.10.1",
-    "html-to-image": "^1.11.13",
-    "elkjs": "^0.9.3"
+    "react-router-dom": "^7.1.5",
+    "remark": "^15.0.1",
+    "remark-html": "^16.0.1",
+    "zustand": "^5.0.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "sass": "^1.85.0",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",
-    "sass": "^1.85.0",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5"
+    "vitest": "^3.0.7"
   }
 }
