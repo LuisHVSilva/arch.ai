@@ -1,0 +1,2 @@
+# Development standards
+Use strict TypeScript, no explicit any, typed classes and methods for business logic, English JSDoc on classes and methods. Keep React components and library callbacks as exceptions. Separate domain invariants, application use cases and ports, persistence models/mappers/repositories, and HTTP adapters. Do not import ORM or HTTP in domain. Evolve toward bounded contexts, explicit migrations, transaction ports, relational models and contract tests. Preserve existing project data and document limitations. Never simulate unavailable functionality.

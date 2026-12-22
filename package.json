@@ -1,0 +1,16 @@
+{
+  "name": "architecture-studio",
+  "private": true,
+  "workspaces": [
+    "back",
+    "front"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w back\" \"npm run dev -w front\"",
+    "build": "npm run build -w back && npm run build -w front",
+    "test": "npm run test -w back"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
